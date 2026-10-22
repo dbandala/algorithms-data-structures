@@ -17,6 +17,7 @@ class Solution(object):
             return [0] if nums[0]==target else []
         
         # create a dictionary to store the index of the numbers
+        # The dictionary will map the complement of each number (target - num) to its index.
         num_dict = {}
         for i, num in enumerate(nums):
             if num in num_dict:

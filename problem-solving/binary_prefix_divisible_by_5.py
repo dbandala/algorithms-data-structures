@@ -56,5 +56,13 @@ sol = Solution()
 print(sol.prefixesDivBy5([0,1,1])) # [True, False, False]
 print(sol.prefixesDivBy5([1,1,1])) # [False, False, False]
 print(sol.prefixesDivBy5([1,1,1,1,1])) # [False, False, False, False, False]
+# Test cases for CleverSolution
+clever_sol = CleverSolution()
+print(clever_sol.prefixesDivBy5([0,1,1])) # [True, False, False]
+print(clever_sol.prefixesDivBy5([1,1,1])) # [False, False, False]
+print(clever_sol.prefixesDivBy5([1,1,1,1,1])) # [False, False, False, False, False]
+# hard cases
+print(sol.prefixesDivBy5([1]*105)) # [False, False, ..., False] (105 times)
+print(clever_sol.prefixesDivBy5([1]*105)) # [False, False, ..., False] (105 times)
 
 
