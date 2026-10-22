@@ -26,4 +26,12 @@ class Solution(object):
         :type s: str
         :rtype: bool
         """
-        pass
+        brackets = {'(': ')', '{': '}', '[': ']'}
+        stack = []
+        for char in s:
+            # If the character is an opening bracket, push it onto the stack. If it is a closing bracket, check if it matches the top of the stack.
+            if char in brackets:
+                stack.append(char)  # Push the opening bracket onto the stack
+            elif not stack or brackets[stack.pop()] != char:  # Check if the closing bracket matches the top of the stack
+                return False
+        return not stack

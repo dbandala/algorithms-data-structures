@@ -27,6 +27,9 @@ class Solution(object):
         """
         :type height: List[int]
         :rtype: int
+
+        Time complexity: O(n)
+        Space complexity: O(1)
         """
         left, right = 0, len(height)-1
 
