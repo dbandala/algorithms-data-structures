@@ -38,11 +38,10 @@ class Solution(object):
         for right in range(n):
             c = s[right]
             if c not in charMap or charMap[c] < left:
-                charMap[c] = right
                 maxLength = max(maxLength, right - left + 1)
             else:
                 left = charMap[c] + 1
-                charMap[c] = right
+            charMap[c] = right
         
         print(charMap)
         return maxLength
