@@ -29,7 +29,7 @@
 
 # Follow up: Could you find an algorithm that runs in O(m + n) time?
 
-
+from collections import defaultdict
 
 class Solution(object):
     def minWindow(self, s: str, t: str)-> str:
@@ -43,22 +43,20 @@ class Solution(object):
         if len(s)==0 or len(t)==0:
             return ""
 
-        if len(s)==len(t) and s==t:
-            return s
-
         m, n = len(s), len(t)
 
         # what we are expecting in the window
-        expected_chars = {}
+        expected_chars = defaultdict(int)
         for char in t:
-            expected_chars[char] = expected_chars.get(char, 0) + 1
+            expected_chars[char] += 1
 
         # what we currently have in the windows
         have = {}
         included = 0
+        required = len(expected_chars)
 
         left = 0
-        best_len = float('inf')
+        best_len = m + 1
         best_left = 0
 
         for right in range(m):
@@ -70,7 +68,7 @@ class Solution(object):
                 included +=1
 
             # if chars are satisfied try to shrink from left
-            while included==len(expected_chars):
+            while included==required:
                 # record this window as possible best one
                 window = right - left + 1
                 if window<best_len:
@@ -85,7 +83,7 @@ class Solution(object):
                     included -= 1
                 left += 1
         
-        return "" if best_len==float('inf') else s[best_left:best_left+best_len]
+        return "" if best_len > m else s[best_left:best_left+best_len]
 
         
 

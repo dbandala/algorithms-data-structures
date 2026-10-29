@@ -52,10 +52,7 @@ class OptimalSolution:
         prefix_sums = [0]
         total = 0
         for num in nums:
-            if num == 1:
-                total += 1
-            else:
-                total -= 1
+            total += 1 if num == 1 else -1
             prefix_sums.append(total)
 
         res = 0
