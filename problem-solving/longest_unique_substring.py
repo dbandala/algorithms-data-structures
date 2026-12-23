@@ -37,7 +37,7 @@ class Solution(object):
         
         for right in range(n):
             c = s[right]
-            if c not in charMap or charMap[c] < left:
+            if c not in charMap or charMap[c] < left: # if the character is not in the map or its last occurrence is before the current window
                 maxLength = max(maxLength, right - left + 1)
             else:
                 left = charMap[c] + 1
